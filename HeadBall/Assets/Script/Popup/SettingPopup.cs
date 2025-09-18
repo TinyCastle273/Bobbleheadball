@@ -38,12 +38,14 @@ public class SettingPopup : BasePopup
 
     private void OnCloseBtn()
     {
+        AdManager.Instance.AdEvents(AdType.GAME_RESUME);
         AudioManager.Instance.PlayButtonClick();
         PopupManager.Instance.CloseSetting(afterCloseCB);
     }
 
     private void OnResumeBtn()
     {
+        AdManager.Instance.AdEvents(AdType.GAME_RESUME);
         AudioManager.Instance.PlayButtonClick();
         PopupManager.Instance.CloseSetting(afterCloseCB);
     }

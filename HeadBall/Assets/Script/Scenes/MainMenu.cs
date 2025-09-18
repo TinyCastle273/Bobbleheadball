@@ -98,7 +98,7 @@ public class MainMenu : MonoBehaviour
     private void OnStartMatch()
     {
         AudioManager.Instance.PlayButtonClick();
-
+        AdManager.Instance.AdEvents(AdType.GAME_START);
         if (GameManager.Instance.GetEnemyData() != null)
         {
             GameManager.Instance.CacheTimePlayed();
@@ -124,8 +124,8 @@ public class MainMenu : MonoBehaviour
 
     private void OnCreditBtn()
     {
-        AudioManager.Instance.PlayButtonClick();
         AdManager.Instance.ShowAd();
+        AudioManager.Instance.PlayButtonClick();
         PopupManager.Instance.OpenCredit();
     }
 

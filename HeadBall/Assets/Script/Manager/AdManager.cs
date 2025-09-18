@@ -3,90 +3,120 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum AdType
+{
+    GAME_START,
+    GAME_LEVEL_START,
+    GAME_LEVEL_FINISHED,
+    GAME_LEVEL_FAILED,
+    GAME_LIFE_LOST,
+    GAME_PAUSE,
+    GAME_RESUME,
+    GAME_OVER,
+    GAME_CHECKPOINT,
+    GAME_TUTORIAL,
+    GAME_IAP,
+    GAME_ACHIEVEMENT_UNLOCKED,
+    GAME_COUNTDOWN,
+    GAME_DAILY_REWARD
+}
 public class AdManager : SingletonMono<AdManager>
 {
-    private Action _onRewardSuccess;
-    private Action _onRewardFailed;
-    private void Start()
-    {
-        GameDistribution.Instance.PreloadRewardedAd();
-    }
-
-    void Awake()
-    {
-        GameDistribution.OnResumeGame += OnResumeGame;
-        GameDistribution.OnPauseGame += OnPauseGame;
-        GameDistribution.OnPreloadRewardedVideo += OnPreloadRewardedVideo;
-        GameDistribution.OnRewardedVideoSuccess += OnRewardedVideoSuccess;
-        GameDistribution.OnRewardedVideoFailure += OnRewardedVideoFailure;
-        GameDistribution.OnRewardGame += OnRewardGame;
-    }
-
-    public void OnResumeGame()
-    {
-        // RESUME MY GAME
-        AudioManager.Instance.EnableSound(true);
-        ScenesController.Instance.PauseGame(false);
-    }
-
-    public void OnPauseGame()
-    {
-        // PAUSE MY GAME
-        AudioManager.Instance.EnableSound(false);
-        ScenesController.Instance.PauseGame(true);
-    }
-
-    public void OnRewardGame()
-    {
-        // REWARD PLAYER HERE
-        AudioManager.Instance.EnableSound(true);
-        this._onRewardSuccess?.Invoke();
-        this._onRewardSuccess = null;
-
-    }
-
-    public void OnRewardedVideoSuccess()
-    {
-        // Rewarded video succeeded/completed.;
-        AudioManager.Instance.EnableSound(true);
-
-    }
-
-    public void OnRewardedVideoFailure()
-    {
-        // Rewarded video failed.;
-        AudioManager.Instance.EnableSound(true);
-        this._onRewardFailed?.Invoke();
-        this._onRewardFailed = null;
-    }
-
-    public void OnPreloadRewardedVideo(int loaded)
-    {
-        // Feedback about preloading ad after called GameDistribution.Instance.PreloadRewardedAd
-        // 0: SDK couldn't preload ad
-        // 1: SDK preloaded ad
-    }
+    public Action OnSuccessAds;
+    public Action OnFailedAds;
 
     public void ShowAd()
     {
-        AudioManager.Instance.EnableSound(false);
-        GameDistribution.Instance.ShowAd();
-#if UNITY_EDITOR
-        Debug.Log("Show Ad");
+        //AudioManager.instance?.Silence(true);
+#if UNITY_EDITOR || !UNITY_WEBGL
+        Debug.Log("Show Mid Roll Ads");
+#else
+            WeeGooAdManager.Instance.GetAd();
 #endif
     }
 
-    public void ShowRewardedAd(Action success, Action failed = null)
+    public void ShowRewardedAd(Action onRewSuccess, Action onRewFailed = null)
     {
-        AudioManager.Instance.EnableSound(false);
-        this._onRewardFailed = failed;
-        this._onRewardSuccess = success;
-        this.PreloadRewardedAd();
-        GameDistribution.Instance.ShowRewardedAd();
+#if UNITY_EDITOR || !UNITY_WEBGL
+        Debug.Log("Show Rewarded Ads");
+        onRewSuccess?.Invoke();
+        return;
+#endif
+        OnSuccessAds = onRewSuccess;
+        OnFailedAds = onRewFailed;
+        WeeGooAdManager.Instance.ShowRewardAd();
     }
 
-    public void PreloadRewardedAd()
+    public void OnSuccess()
     {
-        GameDistribution.Instance.PreloadRewardedAd();
+        OnSuccessAds?.Invoke();
+        OnSuccessAds = null;
+        OnFailedAds = null;
+        Debug.Log("Ad Success");
+    }
+
+    public void OnFailed()
+    {
+        OnFailedAds?.Invoke();
+        OnSuccessAds = null;
+        OnFailedAds = null;
+        Debug.Log("Ad Failed");
+    }
+
+
+    public void AdEvents(AdType adType)
+    {
+
+#if UNITY_EDITOR || !UNITY_WEBGL
+        Debug.Log("Show Mid Roll Ads: " + adType.ToString());
+#else
+            switch (adType)
+            {
+                case AdType.GAME_START:
+                    WeeGooAdManager.Instance.GAME_START();
+                    break;
+                case AdType.GAME_LEVEL_START:
+                    WeeGooAdManager.Instance.GAME_LEVEL_START();
+                    break;
+                case AdType.GAME_LEVEL_FINISHED:
+                    WeeGooAdManager.Instance.GAME_LEVEL_FINISHED();
+                    break;
+                case AdType.GAME_LEVEL_FAILED:
+                    WeeGooAdManager.Instance.GAME_LEVEL_FAILED();
+                    break;
+                case AdType.GAME_LIFE_LOST:
+                    WeeGooAdManager.Instance.GAME_LIFE_LOST();
+                    break;
+                case AdType.GAME_PAUSE:
+                    WeeGooAdManager.Instance.GAME_PAUSE();
+                    break;
+                case AdType.GAME_RESUME:
+                    WeeGooAdManager.Instance.GAME_RESUME();
+                    break;
+                case AdType.GAME_OVER:
+                    WeeGooAdManager.Instance.GAME_OVER();
+                    break;
+                case AdType.GAME_CHECKPOINT:
+                    WeeGooAdManager.Instance.GAME_CHECKPOINT();
+                    break;
+                case AdType.GAME_TUTORIAL:
+                    WeeGooAdManager.Instance.GAME_TUTORIAL();
+                    break;
+                case AdType.GAME_IAP:
+                    WeeGooAdManager.Instance.GAME_IAP();
+                    break;
+                case AdType.GAME_ACHIEVEMENT_UNLOCKED:
+                    WeeGooAdManager.Instance.GAME_ACHIEVEMENT_UNLOCKED();
+                    break;
+                case AdType.GAME_COUNTDOWN:
+                    WeeGooAdManager.Instance.GAME_COUNTDOWN();
+                    break;
+                case AdType.GAME_DAILY_REWARD:
+                    WeeGooAdManager.Instance.GAME_DAILY_REWARD();
+                    break;
+                default:
+                    break;
+            }
+#endif
     }
 }

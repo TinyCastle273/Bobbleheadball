@@ -219,6 +219,7 @@ public class GameplayScene : SingletonMono<GameplayScene>
             finalWhistle.DOScale(1f, 0.25f).SetEase(Ease.OutBack).SetDelay(1f).OnComplete(() => AudioManager.Instance.PlaySfx(whistleFinal, 0.75f));
 
             GameManager.Instance.CheckWinCondition(scoreLeft, scoreRight);
+            AdManager.Instance.AdEvents(AdType.GAME_LEVEL_FINISHED);
             StartCoroutine(IEWaitForResultScreen());
         }
         else
@@ -253,7 +254,6 @@ public class GameplayScene : SingletonMono<GameplayScene>
 
     IEnumerator  IEWaitForResultScreen()
     {
-        AdManager.Instance.ShowAd();
         yield return new WaitForSeconds(5f);
         if (GameManager.Instance.GetCoinWin() == 0)
         {
@@ -277,6 +277,7 @@ public class GameplayScene : SingletonMono<GameplayScene>
 
     private void OnSettingClicked()
     {
+        AdManager.Instance.AdEvents(AdType.GAME_PAUSE);
         AudioManager.Instance.PlayButtonClick();
         PopupManager.Instance.OpenSetting(() => ScenesController.Instance.PauseGame(true));
 
