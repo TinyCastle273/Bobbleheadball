@@ -34,7 +34,7 @@ public class BannerAdController : MonoBehaviour
 
         // Create a 320x50 banner at top of the screen
         _bannerView = new BannerView(_adUnitId, AdSize.Banner, AdPosition.Top);
-        //ListenToAdEvents();
+        ListenToAdEvents();
     }
 
     /// <summary>

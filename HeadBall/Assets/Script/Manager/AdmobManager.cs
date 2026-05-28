@@ -9,7 +9,12 @@ public class AdmobManager : SingletonMono<AdmobManager>
     [SerializeField]private BannerAdController _bannerAdController;
     [SerializeField]private IntersititialAdController _intersititialAdController;
 
-    public void ShowInterstitialAd()
+	private void Start()
+	{
+		MobileAds.RaiseAdEventsOnUnityMainThread = true;
+	}
+
+	public void ShowInterstitialAd()
     {
         _intersititialAdController.ShowInterstitialAd();
     }

@@ -93,9 +93,10 @@ public class MainMenu : MonoBehaviour
     {
         AudioManager.Instance.PlayButtonClick();
         PopupManager.Instance.OpenQuit();
-    }
+		AdmobManager.Instance.ShowInterstitialAd();
+	}
 
-    private void OnStartMatch()
+	private void OnStartMatch()
     {
         AudioManager.Instance.PlayButtonClick();
         if (GameManager.Instance.GetEnemyData() != null)
@@ -133,20 +134,23 @@ public class MainMenu : MonoBehaviour
     private void OnCoinBtn()
     {
         AudioManager.Instance.PlayButtonClick();
-    }
+		AdmobManager.Instance.ShowInterstitialAd();
+	}
 
-    private void OnSettingBtn()
+	private void OnSettingBtn()
     {
         AudioManager.Instance.PlayButtonClick();
         PopupManager.Instance.OpenSetting();
+        AdmobManager.Instance.ShowInterstitialAd();
     }
 
     private void OnCareerBtn()
     {
         AudioManager.Instance.PlayButtonClick();
-    }
+		AdmobManager.Instance.ShowInterstitialAd();
+	}
 
-    IEnumerator IERandomShowDialog()
+	IEnumerator IERandomShowDialog()
     {
         while (true)
         {
